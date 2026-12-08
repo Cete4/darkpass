@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DarkPass: fast, private password generator</title>
+<meta name="description" content="Generate strong random passwords and passphrases in one click. Made in your browser with a cryptographic random source; nothing is sent or stored. Dark by default.">
+<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="DarkPass: fast, private password generator">
+<meta property="og:description" content="Strong random passwords and passphrases, made in your browser. Nothing is sent or stored.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DarkPass","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free password and passphrase generator that runs entirely in your browser."}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="DarkPass home">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M16 7a5 5 0 0 0-5 5v2h-1a1 1 0 0 0-1 1v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a1 1 0 0 0-1-1h-1v-2a5 5 0 0 0-5-5zm-3 7v-2a3 3 0 0 1 6 0v2z" fill="#0b0d12"/></svg>
+    <span>DarkPass</span>
+  </a>
+  <button id="theme" class="ghost" type="button" aria-label="Switch to light theme">☀ Light</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>A strong password, right now.</h1>
+    <p class="sub">Made in your browser. Never sent, never stored.</p>
+  </section>
+
+  <section class="card" aria-label="Password generator">
+    <div class="tabs" role="tablist" aria-label="Type">
+      <button role="tab" id="tab-random" aria-selected="true" data-mode="random" type="button">Password</button>
+      <button role="tab" id="tab-phrase" aria-selected="false" data-mode="phrase" type="button">Passphrase</button>
+      <button role="tab" id="tab-pin" aria-selected="false" data-mode="pin" type="button">PIN</button>
+    </div>
+
+    <div class="out">
+      <output id="pw" aria-live="polite" aria-label="Generated password" tabindex="0"></output>
+      <div class="actions">
+        <button id="regen" class="ghost icon" type="button" aria-label="Generate a new one" title="New (Enter)">↻</button>
+        <button id="copy" class="primary" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+    <p id="strength" class="strength" role="status"></p>
+
+    <div class="opts">
+      <label class="range" id="len-wrap">
+        <span><span id="len-label">Length</span> <b id="len-val">20</b></span>
+        <input id="len" type="range" min="8" max="64" value="20">
+      </label>
+
+      <div id="opts-random" class="checks">
+        <label><input type="checkbox" id="upper" checked> Uppercase <i>A–Z</i></label>
+        <label><input type="checkbox" id="lower" checked> Lowercase <i>a–z</i></label>
+        <label><input type="checkbox" id="digits" checked> Numbers <i>0–9</i></label>
+        <label><input type="checkbox" id="symbols" checked> Symbols <i>!@#$</i></label>
+        <label><input type="checkbox" id="clear"> Skip look-alikes <i>O0 l1I</i></label>
+      </div>
+
+      <div id="opts-phrase" class="checks" hidden>
+        <label>Separator
+          <select id="sep">
+            <option value="-">hyphen -</option>
+            <option value=" ">space</option>
+            <option value=".">dot .</option>
+            <option value="_">underscore _</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="caps"> Capitalize words</label>
+        <label><input type="checkbox" id="num"> Add a number</label>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad" data-ad="top" aria-label="Advertisement"></div>
+
+  <section class="prose">
+    <h2>How it works</h2>
+    <p>DarkPass builds every password on your own device using your browser's cryptographic random number generator (<code>crypto.getRandomValues</code>), the same source browsers use for encryption keys. Each character is picked with equal probability, so there is no pattern to guess. The password is never sent over the network, never written to disk, and gone the moment you close the tab.</p>
+
+    <h2>Which type should I pick?</h2>
+    <div class="grid">
+      <div><h3>Password</h3><p>Random characters. The best choice for anything a password manager will remember for you. 16 characters or more with all character types is far beyond what can be brute-forced.</p></div>
+      <div><h3>Passphrase</h3><p>Random words from the EFF list of 7,776 words. Easier to type and remember, so it suits the few passwords you enter by hand: your password manager, your laptop, your phone backup. Use at least five words.</p></div>
+      <div><h3>PIN</h3><p>Digits only, for phone locks, SIM cards and door codes. Use the longest PIN the device allows; a 4-digit PIN has only 10,000 possibilities.</p></div>
+    </div>
+
+    <h2>What the strength score means</h2>
+    <p>Strength is measured in bits of entropy: each extra bit doubles the number of guesses an attacker needs. The figure shown is calculated from the settings, not guessed from how the password looks.</p>
+    <table>
+      <thead><tr><th>Bits</th><th>Rating</th><th>Good for</th></tr></thead>
+      <tbody>
+        <tr><td>under 40</td><td>Weak</td><td>Short-lived codes and device PINs that lock after a few tries</td></tr>
+        <tr><td>40–59</td><td>Fair</td><td>Low-value accounts with login rate limits</td></tr>
+        <tr><td>60–79</td><td>Strong</td><td>Most online accounts</td></tr>
+        <tr><td>80 or more</td><td>Very strong</td><td>Email, banking, password manager, disk encryption</td></tr>
+      </tbody>
+    </table>
+
+    <div class="ad" data-ad="mid" aria-label="Advertisement"></div>
+
+    <h2>Password habits that matter most</h2>
+    <ul>
+      <li><strong>Use a different password for every account.</strong> Most account takeovers come from a password leaked on one site being tried on others.</li>
+      <li><strong>Let a password manager remember them.</strong> You only need to memorize one strong passphrase.</li>
+      <li><strong>Turn on two-step sign-in</strong> for email, banking and anything that can reset your other passwords.</li>
+      <li><strong>Longer beats cleverer.</strong> Adding four characters helps more than swapping letters for symbols.</li>
+      <li><strong>Change a password when a site reports a breach</strong>, not on a calendar schedule.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <details><summary>Is it safe to use an online password generator?</summary><p>It is when the generator runs in your browser and does not transmit the result, which is how DarkPass works. You can check this yourself: load the page, disconnect from the internet, and it keeps generating. The source code is public on GitHub.</p></details>
+    <details><summary>Do you store or log my passwords?</summary><p>No. Passwords exist only in the page's memory. Our analytics count that a password was generated or copied, and its type and length setting, but never the password itself.</p></details>
+    <details><summary>How long should my password be?</summary><p>For a random password with all character types, 16 characters gives about 100 bits of entropy, which is more than enough for any online account. Go to 20 or more for encryption keys and your password manager.</p></details>
+    <details><summary>What does “Skip look-alikes” do?</summary><p>It leaves out characters that are easy to confuse when read aloud or typed from paper: capital O and zero, lowercase l, capital I and one, and a few symbols. Useful for Wi-Fi passwords you share with guests.</p></details>
+    <details><summary>Why does the site show ads?</summary><p>Ads pay for the domain and hosting so the tool can stay free. We never pass anything you generate to the ad network.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year">2026</span> DarkPass · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/Cete4/darkpass" rel="noopener">Source</a></p>
+  <p class="small">Passphrase words: EFF Large Wordlist, CC BY 3.0 US.</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
