@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DarkPass: fast, private password generator</title>
-<meta name="description" content="Generate strong random passwords and passphrases in one click. Made in your browser with a cryptographic random source; nothing is sent or stored. Dark by default.">
+<meta name="description" content="Generate strong random passwords and passphrases in one click. Made in your browser with a cryptographic random source; nothing is sent or stored.">
 <link rel="canonical" href="https://darkpassword.com/">
 <meta name="theme-color" content="#0b0d12">
 <meta name="color-scheme" content="dark light">
@@ -12,11 +12,21 @@
 <meta property="og:title" content="DarkPass: fast, private password generator">
 <meta property="og:description" content="Strong random passwords and passphrases, made in your browser. Nothing is sent or stored.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="DarkPass">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 <script>try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"DarkPass","url":"https://darkpassword.com/","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free password and passphrase generator that runs entirely in your browser."}
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"DarkPass","url":"https://darkpassword.com/","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free password and passphrase generator that runs entirely in your browser."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is it safe to use an online password generator?","acceptedAnswer":{"@type":"Answer","text":"It is when the generator runs in your browser and does not transmit the result, which is how DarkPass works. You can check this yourself: load the page, disconnect from the internet, and it keeps generating. The source code is public on GitHub."}},
+{"@type":"Question","name":"Do you store or log my passwords?","acceptedAnswer":{"@type":"Answer","text":"No. Passwords exist only in the page's memory. Our analytics count that a password was generated or copied, and its type and length setting, but never the password itself."}},
+{"@type":"Question","name":"How long should my password be?","acceptedAnswer":{"@type":"Answer","text":"For a random password with all character types, 16 characters gives about 100 bits of entropy, which is more than enough for any online account. Go to 20 or more for encryption keys and your password manager."}},
+{"@type":"Question","name":"What does “Skip look-alikes” do?","acceptedAnswer":{"@type":"Answer","text":"It leaves out characters that are easy to confuse when read aloud or typed from paper: capital O and zero, lowercase l, capital I and one, and a few symbols. Useful for Wi-Fi passwords you share with guests."}}
+]}
+]}
 </script>
 </head>
 <body>
