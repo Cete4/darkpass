@@ -18,11 +18,13 @@
 
   // ---------- ads ----------
   if (cfg.adClient) {
-    const s = document.createElement("script");
-    s.async = true;
-    s.crossOrigin = "anonymous";
-    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(cfg.adClient);
-    document.head.appendChild(s);
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+      const s = document.createElement("script");
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(cfg.adClient);
+      document.head.appendChild(s);
+    }
     document.querySelectorAll(".ad[data-ad]").forEach((el) => {
       const slot = (cfg.adSlots || {})[el.dataset.ad];
       if (!slot) return;
