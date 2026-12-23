@@ -6,6 +6,8 @@
 <title>DarkPass: fast, private password generator</title>
 <meta name="description" content="Generate strong random passwords and passphrases in one click. Made in your browser with a cryptographic random source; nothing is sent or stored.">
 <link rel="canonical" href="https://darkpassword.com/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index">
+<link rel="alternate" type="application/json" href="/ai.json" title="AI Manifest">
 <meta name="theme-color" content="#0b0d12">
 <meta name="color-scheme" content="dark light">
 <meta property="og:url" content="https://darkpassword.com/">
@@ -19,7 +21,8 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"DarkPass","url":"https://darkpassword.com/","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free password and passphrase generator that runs entirely in your browser."},
+{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},
+{"@type":"WebApplication","name":"DarkPass","url":"https://darkpassword.com/","applicationCategory":"SecurityApplication","operatingSystem":"Any","publisher":{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free password and passphrase generator that runs entirely in your browser."},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is it safe to use an online password generator?","acceptedAnswer":{"@type":"Answer","text":"It is when the generator runs in your browser and does not transmit the result, which is how DarkPass works. You can check this yourself: load the page, disconnect from the internet, and it keeps generating. The source code is public on GitHub."}},
 {"@type":"Question","name":"Do you store or log my passwords?","acceptedAnswer":{"@type":"Answer","text":"No. Passwords exist only in the page's memory. Our analytics count that a password was generated or copied, and its type and length setting, but never the password itself."}},
@@ -69,9 +72,9 @@
       </label>
 
       <div id="opts-random" class="checks">
-        <label><input type="checkbox" id="upper" checked> Uppercase <i>A–Z</i></label>
-        <label><input type="checkbox" id="lower" checked> Lowercase <i>a–z</i></label>
-        <label><input type="checkbox" id="digits" checked> Numbers <i>0–9</i></label>
+        <label><input type="checkbox" id="upper" checked> Uppercase <i>A-Z</i></label>
+        <label><input type="checkbox" id="lower" checked> Lowercase <i>a-z</i></label>
+        <label><input type="checkbox" id="digits" checked> Numbers <i>0-9</i></label>
         <label><input type="checkbox" id="symbols" checked> Symbols <i>!@#$</i></label>
         <label><input type="checkbox" id="clear"> Skip look-alikes <i>O0 l1I</i></label>
       </div>
@@ -110,8 +113,8 @@
       <thead><tr><th>Bits</th><th>Rating</th><th>Good for</th></tr></thead>
       <tbody>
         <tr><td>under 40</td><td>Weak</td><td>Short-lived codes and device PINs that lock after a few tries</td></tr>
-        <tr><td>40–59</td><td>Fair</td><td>Low-value accounts with login rate limits</td></tr>
-        <tr><td>60–79</td><td>Strong</td><td>Most online accounts</td></tr>
+        <tr><td>40-59</td><td>Fair</td><td>Low-value accounts with login rate limits</td></tr>
+        <tr><td>60-79</td><td>Strong</td><td>Most online accounts</td></tr>
         <tr><td>80 or more</td><td>Very strong</td><td>Email, banking, password manager, disk encryption</td></tr>
       </tbody>
     </table>
@@ -137,8 +140,8 @@
 </main>
 
 <footer>
-  <p>© <span id="year">2026</span> DarkPass · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/Cete4/darkpass" rel="noopener">Source</a></p>
-  <p class="small">Passphrase words: EFF Large Wordlist, CC BY 3.0 US.</p>
+  <p>© <span id="year">2026</span> DarkPass · <a href="/guides/">Guides</a> · <a href="/compare/">Compare</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/Cete4/darkpass" rel="noopener">Source</a></p>
+  <p class="small">Built by <a href="https://www.micah-bigeagle.com" rel="noopener">BigEagle LLC</a> · Passphrase words: EFF Large Wordlist, CC BY 3.0 US.</p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>

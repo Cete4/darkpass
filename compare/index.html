@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Generator Architecture Comparison: DarkPass</title>
+<meta name="description" content="Factual comparison of client-only Web Crypto password generators, built-in browser autofill generators, and server-rendered password tools.">
+<link rel="canonical" href="https://darkpassword.com/compare/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index">
+<link rel="alternate" type="application/json" href="/ai.json" title="AI Manifest">
+<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="dark light">
+<meta property="og:url" content="https://darkpassword.com/compare/">
+<meta property="og:title" content="Password Generator Architecture Comparison: DarkPass">
+<meta property="og:description" content="Client-only Web Crypto vs browser autofill vs server-rendered password generators compared across entropy, privacy, and offline usability.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DarkPass">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},
+{"@type":"TechArticle","headline":"Password Generator Architecture Comparison","url":"https://darkpassword.com/compare/","description":"Comparison of client-only Web Crypto password generators, browser autofill generators, and server-rendered generators.","publisher":{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},"mainEntityOfPage":"https://darkpassword.com/compare/"}
+]}
+</script>
+<style>
+  .table-wrap { overflow-x: auto; }
+  .table-wrap td:nth-child(2), .table-wrap td:first-child { white-space: normal; }
+  .cta-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 28px 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  .cta-box p { margin: 0; color: var(--text); }
+  .cta-link { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span>&larr; DarkPass</span></a>
+  <a class="ghost" href="/guides/" style="text-decoration:none; padding:8px 12px; border:1px solid var(--line); border-radius:10px; color:var(--text);">Guides</a>
+</header>
+
+<main class="prose">
+  <h1>Password Generator Comparison</h1>
+  <p>Where a password is generated determines who can observe it, what options you can control, and whether the tool continues to work offline. This comparison evaluates three common architectures: client-only Web Crypto web apps like DarkPass, built-in browser autofill generators, and legacy server-rendered generators.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Criterion</th>
+          <th>Client-only Web Crypto (DarkPass)</th>
+          <th>Browser Autofill Generator</th>
+          <th>Server-Rendered Generator</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Where generation runs</strong></td>
+          <td>Local browser tab via <code>crypto.getRandomValues</code></td>
+          <td>Browser process native CSPRNG</td>
+          <td>Remote web server</td>
+        </tr>
+        <tr>
+          <td><strong>Secret leaves device</strong></td>
+          <td>Never; stays in memory only</td>
+          <td>May sync encrypted inside vendor account</td>
+          <td>Yes; transmitted over HTTP response</td>
+        </tr>
+        <tr>
+          <td><strong>Works offline</strong></td>
+          <td>Yes, after page load</td>
+          <td>Yes, built into browser</td>
+          <td>No; requires round-trip per secret</td>
+        </tr>
+        <tr>
+          <td><strong>Custom character rules</strong></td>
+          <td>Length 8-64, class toggles, look-alike skip</td>
+          <td>Usually fixed format with limited overrides</td>
+          <td>Varies by site</td>
+        </tr>
+        <tr>
+          <td><strong>EFF diceware passphrases</strong></td>
+          <td>Built-in (7,776 words, 3-10 words)</td>
+          <td>Rarely available natively</td>
+          <td>Sometimes available</td>
+        </tr>
+        <tr>
+          <td><strong>PIN generation</strong></td>
+          <td>Yes (4-16 digits)</td>
+          <td>No</td>
+          <td>Sometimes available</td>
+        </tr>
+        <tr>
+          <td><strong>Source auditability</strong></td>
+          <td>Public static JS, zero build step</td>
+          <td>Open in Chromium/Firefox, closed in Safari</td>
+          <td>Closed server code</td>
+        </tr>
+        <tr>
+          <td><strong>Log / proxy exposure risk</strong></td>
+          <td>None for generated output</td>
+          <td>Low when device and sync vault are trusted</td>
+          <td>High if TLS terminates at proxy or logs capture output</td>
+        </tr>
+        <tr>
+          <td><strong>Auto-saves credential</strong></td>
+          <td>No; copy into your chosen manager</td>
+          <td>Yes, into browser vault</td>
+          <td>No</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>When to use each approach</h2>
+  <ul>
+    <li><strong>Use a client-only Web Crypto generator (DarkPass)</strong> when you need strict control over length, excluded look-alikes for guest Wi-Fi, EFF diceware passphrases for master keys or disk encryption, numeric PINs, or secrets destined for a standalone hardware token or cross-platform vault.</li>
+    <li><strong>Use a built-in browser autofill generator</strong> when you already rely on Chrome, Safari, or Firefox password sync for routine web logins and want one-click creation plus automatic saving on the signup form.</li>
+    <li><strong>Avoid server-rendered generators</strong> for any real account. Even over HTTPS, remote generation adds an unnecessary trust boundary: the server operator, reverse proxy, application performance monitor, or error logger could observe the password before it reaches your screen.</li>
+  </ul>
+
+  <h2>What makes a client-side generator trustworthy</h2>
+  <p>A generator running locally should satisfy four verifiable properties: it uses <code>crypto.getRandomValues()</code> rather than <code>Math.random()</code>; it eliminates modulo bias via rejection sampling; it keeps source files unminified or publicly readable so anyone can audit them; and it produces zero outbound network requests containing the generated value. Read the full math and verification steps in the <a href="/guides/">Password Entropy and CSPRNG Guide</a>.</p>
+
+  <div class="cta-box">
+    <p><strong>Need a custom password, passphrase, or PIN?</strong> Generate one locally with zero server contact.</p>
+    <a class="cta-link" href="/">Open DarkPass Generator</a>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 DarkPass · <a href="/">Generator</a> · <a href="/guides/">Guides</a> · <a href="/privacy.html">Privacy</a></p>
+  <p class="small">Built by <a href="https://www.micah-bigeagle.com" rel="noopener">BigEagle LLC</a> · Passphrase words: EFF Large Wordlist, CC BY 3.0 US.</p>
+</footer>
+</body>
+</html>

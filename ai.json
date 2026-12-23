@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "name": "DarkPass",
+  "url": "https://darkpassword.com/",
+  "publisher": {
+    "name": "BigEagle LLC",
+    "url": "https://www.micah-bigeagle.com"
+  },
+  "category": "Security utility / client-side password generator",
+  "summary": "Fast, private password, passphrase, and PIN generator running entirely in the browser using crypto.getRandomValues with unbiased rejection sampling and zero server transmission.",
+  "capabilities": [
+    "Random password generation (8-64 characters) with configurable character sets and look-alike exclusion",
+    "EFF Large Wordlist (7,776 words) passphrase generation (3-10 words) with separator, capitalization, and optional digit",
+    "Numeric PIN generation (4-16 digits)",
+    "Unbiased integer sampling via Web Crypto API rejection sampling",
+    "Deterministic entropy bit calculation based on pool size and length",
+    "Offline-capable execution after initial page load",
+    "Dark and light theme toggle with keyboard shortcuts"
+  ],
+  "endpoints": {
+    "llmsTxt": "https://darkpassword.com/llms.txt",
+    "sitemap": "https://darkpassword.com/sitemap.xml",
+    "guides": "https://darkpassword.com/guides/",
+    "compare": "https://darkpassword.com/compare/"
+  }
+}

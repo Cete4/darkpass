@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Entropy, CSPRNG &amp; Passphrase Guide: DarkPass</title>
+<meta name="description" content="Technical guide to password entropy math, Web Crypto CSPRNG versus Math.random, EFF diceware passphrases, and offline verification in your browser.">
+<link rel="canonical" href="https://darkpassword.com/guides/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index">
+<link rel="alternate" type="application/json" href="/ai.json" title="AI Manifest">
+<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="dark light">
+<meta property="og:url" content="https://darkpassword.com/guides/">
+<meta property="og:title" content="Password Entropy, CSPRNG &amp; Passphrase Guide: DarkPass">
+<meta property="og:description" content="Entropy math, crypto.getRandomValues vs Math.random, EFF diceware wordlists, and offline verification steps.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DarkPass">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},
+{"@type":"TechArticle","headline":"Password Entropy, CSPRNG & Passphrase Guide","url":"https://darkpassword.com/guides/","description":"Technical guide covering password entropy calculations, Web Crypto CSPRNG rejection sampling, EFF diceware passphrases, and offline verification.","publisher":{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},"mainEntityOfPage":"https://darkpassword.com/guides/"}
+]}
+</script>
+<style>
+  .table-wrap { overflow-x: auto; }
+  .cta-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 28px 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  .cta-box p { margin: 0; color: var(--text); }
+  .cta-link { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 10px; }
+  .formula { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 14px 0; font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; color: var(--text); }
+  .checklist li { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span>&larr; DarkPass</span></a>
+  <a class="ghost" href="/compare/" style="text-decoration:none; padding:8px 12px; border:1px solid var(--line); border-radius:10px; color:var(--text);">Compare</a>
+</header>
+
+<main class="prose">
+  <h1>Password Entropy, CSPRNG &amp; Passphrase Guide</h1>
+  <p>This technical reference explains how DarkPass computes password strength, why unbiased Web Crypto sampling is required instead of <code>Math.random()</code>, how EFF diceware passphrases scale, and how to verify offline generation directly in your browser.</p>
+
+  <h2>1. Password entropy math</h2>
+  <p>Entropy measures uncertainty in bits for a uniformly random selection from a known character or word pool. Adding one bit doubles the total search space an attacker must exhaust in an offline brute-force attack.</p>
+  <code class="formula">H = L * log2(N)</code>
+  <p>Here <code>L</code> is the length (characters, words, or digits) and <code>N</code> is the size of the selection pool. When DarkPass includes uppercase (26), lowercase (26), digits (10), and symbols (28), the full pool is <code>N = 90</code>, yielding <code>log2(90) = 6.49</code> bits per character.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Mode</th><th>Pool Size (N)</th><th>Bits per Unit</th><th>Example Setting</th><th>Entropy (bits)</th></tr></thead>
+      <tbody>
+        <tr><td>PIN (digits only)</td><td>10</td><td>3.32</td><td>6 digits</td><td>19.9</td></tr>
+        <tr><td>Letters (lower + upper)</td><td>52</td><td>5.70</td><td>16 chars</td><td>91.2</td></tr>
+        <tr><td>Full set (all 4 types)</td><td>90</td><td>6.49</td><td>16 chars</td><td>103.9</td></tr>
+        <tr><td>Full set (all 4 types)</td><td>90</td><td>6.49</td><td>20 chars</td><td>129.8</td></tr>
+        <tr><td>EFF Large Wordlist</td><td>7,776</td><td>12.92</td><td>5 words</td><td>64.6</td></tr>
+        <tr><td>EFF Large Wordlist</td><td>7,776</td><td>12.92</td><td>7 words</td><td>90.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>DarkPass skips look-alike characters such as <code>O</code>, <code>0</code>, <code>o</code>, <code>I</code>, <code>l</code>, and <code>1</code> when enabled, which shrinks <code>N</code> slightly and updates the reported bit count automatically so the meter never overstates strength.</p>
+
+  <h2>2. crypto.getRandomValues vs Math.random</h2>
+  <p>JavaScript's built-in <code>Math.random()</code> is a non-cryptographic pseudo-random number generator (PRNG) designed for layout jitter and simulations, not secrets. Its internal state can be small, predictable across consecutive calls, or recoverable from observed outputs in modern engines.</p>
+  <p>The Web Crypto API method <code>crypto.getRandomValues()</code> reads directly from the operating system's cryptographically secure pseudo-random number generator (CSPRNG), such as <code>getrandom(2)</code> on Linux, <code>BCryptGenRandom</code> on Windows, or <code>SecRandomCopyBytes</code> on macOS and iOS.</p>
+  <p>Even with a CSPRNG, naive modulo indexing (<code>buf[0] % n</code>) introduces modulo bias whenever <code>n</code> does not divide <code>2^32</code> evenly. DarkPass avoids this bias using rejection sampling:</p>
+  <code class="formula">limit = Math.floor(0x100000000 / n) * n<br>do crypto.getRandomValues(buf); while (buf[0] &gt;= limit);<br>return buf[0] % n;</code>
+  <p>Every candidate integer in <code>[0, n)</code> occurs with exact probability <code>1 / n</code>. When generating a random password with multiple character classes enabled, DarkPass redraws full candidates until every selected class appears at least once, which preserves uniformity across the qualifying subset.</p>
+
+  <h2>3. EFF diceware passphrases</h2>
+  <p>The Electronic Frontier Foundation (EFF) Large Wordlist contains 7,776 curated English words (<code>6^5 = 7,776</code>, matching five rolls of a six-sided die). Words are chosen for uniqueness, short length, and low typo ambiguity, giving <code>log2(7,776) = 12.92</code> bits of entropy per word.</p>
+  <ul>
+    <li><strong>4 words (51.7 bits):</strong> Acceptable only for rate-limited logins, not recommended for master passwords.</li>
+    <li><strong>5 words (64.6 bits):</strong> Practical baseline for accounts you type manually, or pair with a random digit for roughly 71 bits.</li>
+    <li><strong>6 words (77.5 bits):</strong> Strong target for laptop logins and daily password manager unlocks.</li>
+    <li><strong>7 words (90.5 bits):</strong> High-margin protection for disk encryption keys and offline backups.</li>
+  </ul>
+
+  <h2>4. Offline verification checklist</h2>
+  <p>You do not have to take any website's privacy claim on faith. Follow this checklist to confirm that DarkPass runs purely locally in your browser:</p>
+  <ol class="checklist">
+    <li>Open <a href="/">https://darkpassword.com/</a> and switch to the Passphrase tab once if you want <code>/wordlist.js</code> cached in memory.</li>
+    <li>Open Browser DevTools and select the <strong>Network</strong> panel, then clear existing entries.</li>
+    <li>Disconnect Wi-Fi or toggle DevTools network throttling to <strong>Offline</strong>.</li>
+    <li>Click <strong>New</strong> or press <code>Enter</code> to generate passwords, passphrases, and PINs. Zero outbound requests should appear for generated values.</li>
+    <li>Review the public source code at <a href="https://github.com/Cete4/darkpass" rel="noopener">github.com/Cete4/darkpass</a> to inspect <code>app.js</code> and verify that no secret is written to <code>localStorage</code> or sent to analytics.</li>
+  </ol>
+
+  <div class="cta-box">
+    <p><strong>Ready to generate a key?</strong> All modes run locally in memory.</p>
+    <a class="cta-link" href="/">Open DarkPass Generator</a>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 DarkPass · <a href="/">Generator</a> · <a href="/compare/">Compare</a> · <a href="/privacy.html">Privacy</a></p>
+  <p class="small">Built by <a href="https://www.micah-bigeagle.com" rel="noopener">BigEagle LLC</a> · Passphrase words: EFF Large Wordlist, CC BY 3.0 US.</p>
+</footer>
+</body>
+</html>
