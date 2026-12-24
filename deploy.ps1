@@ -7,7 +7,7 @@ $zip = Join-Path $env:TEMP "darkpass-site.zip"
 
 try {
   New-Item -ItemType Directory -Path $stage | Out-Null
-  $rootFiles = "index.html", "privacy.html", "styles.css", "app.js", "config.js", "wordlist.js", "favicon.svg", "robots.txt", "ads.txt", "sitemap.xml", "llms.txt", "ai.json"
+  $rootFiles = "index.html", "privacy.html", "styles.css", "app.js", "wordlist.js", "favicon.svg", "robots.txt", "sitemap.xml", "llms.txt", "ai.json"
   foreach ($f in $rootFiles) {
     $src = Join-Path $PSScriptRoot $f
     if (Test-Path $src) {

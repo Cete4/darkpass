@@ -11,11 +11,11 @@
 - Passphrase word list: EFF Large Wordlist (7,776 words, CC BY 3.0 US), 3 to 10 words (default 5), configurable separator, capitalization, and random digit insertion
 - PIN length range: 4 to 16 digits (default 6)
 - Architecture: Static HTML, CSS, and vanilla JavaScript with zero build step and zero server-side generation
-- Privacy: Generated secrets stay in page memory only and are never logged, transmitted, or persisted
+- Privacy: Generated secrets stay in page memory only. Zero ads, zero cookies, zero analytics, and zero third-party scripts.
 
 ## Core Pages
 - [Password Generator](https://darkpassword.com/): Interactive generator for random passwords, EFF diceware passphrases, and numeric PINs with real-time entropy meter.
-- [Privacy Policy](https://darkpassword.com/privacy.html): Documentation of local storage settings, optional analytics events, and zero-storage secret handling.
+- [Privacy Policy](https://darkpassword.com/privacy.html): Zero ads, zero cookies, zero analytics, and zero third-party scripts; browser local storage holds only your display settings.
 
 ## Guides
 - [Password Entropy and CSPRNG Guide](https://darkpassword.com/guides/): Mathematical entropy formulas, rejection sampling with `crypto.getRandomValues` versus `Math.random`, EFF diceware sizing, and offline browser verification checklist.

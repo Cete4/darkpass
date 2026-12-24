@@ -18,7 +18,6 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2187166334346236" crossorigin="anonymous"></script>
 <script>try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -26,7 +25,7 @@
 {"@type":"WebApplication","name":"DarkPass","url":"https://darkpassword.com/","applicationCategory":"SecurityApplication","operatingSystem":"Any","publisher":{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free password and passphrase generator that runs entirely in your browser."},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is it safe to use an online password generator?","acceptedAnswer":{"@type":"Answer","text":"It is when the generator runs in your browser and does not transmit the result, which is how DarkPass works. You can check this yourself: load the page, disconnect from the internet, and it keeps generating. The source code is public on GitHub."}},
-{"@type":"Question","name":"Do you store or log my passwords?","acceptedAnswer":{"@type":"Answer","text":"No. Passwords exist only in the page's memory. Our analytics count that a password was generated or copied, and its type and length setting, but never the password itself."}},
+{"@type":"Question","name":"Do you store or log my passwords?","acceptedAnswer":{"@type":"Answer","text":"No. Passwords exist only in the page's memory. DarkPass runs zero ads, zero analytics, and zero third-party scripts."}},
 {"@type":"Question","name":"How long should my password be?","acceptedAnswer":{"@type":"Answer","text":"For a random password with all character types, 16 characters gives about 100 bits of entropy, which is more than enough for any online account. Go to 20 or more for encryption keys and your password manager."}},
 {"@type":"Question","name":"What does “Skip look-alikes” do?","acceptedAnswer":{"@type":"Answer","text":"It leaves out characters that are easy to confuse when read aloud or typed from paper: capital O and zero, lowercase l, capital I and one, and a few symbols. Useful for Wi-Fi passwords you share with guests."}}
 ]}
@@ -95,8 +94,6 @@
     </div>
   </section>
 
-  <div class="ad" data-ad="top" aria-label="Advertisement"></div>
-
   <section class="prose">
     <h2>How it works</h2>
     <p>DarkPass builds every password on your own device using your browser's cryptographic random number generator (<code>crypto.getRandomValues</code>), the same source browsers use for encryption keys. Each character is picked with equal probability, so there is no pattern to guess. The password is never sent over the network, never written to disk, and gone the moment you close the tab.</p>
@@ -120,8 +117,6 @@
       </tbody>
     </table>
 
-    <div class="ad" data-ad="mid" aria-label="Advertisement"></div>
-
     <h2>Password habits that matter most</h2>
     <ul>
       <li><strong>Use a different password for every account.</strong> Most account takeovers come from a password leaked on one site being tried on others.</li>
@@ -133,10 +128,10 @@
 
     <h2>Questions</h2>
     <details><summary>Is it safe to use an online password generator?</summary><p>It is when the generator runs in your browser and does not transmit the result, which is how DarkPass works. You can check this yourself: load the page, disconnect from the internet, and it keeps generating. The source code is public on GitHub.</p></details>
-    <details><summary>Do you store or log my passwords?</summary><p>No. Passwords exist only in the page's memory. Our analytics count that a password was generated or copied, and its type and length setting, but never the password itself.</p></details>
+    <details><summary>Do you store or log my passwords?</summary><p>No. Passwords exist only in the page's memory. DarkPass runs zero ads, zero analytics, and zero third-party scripts.</p></details>
     <details><summary>How long should my password be?</summary><p>For a random password with all character types, 16 characters gives about 100 bits of entropy, which is more than enough for any online account. Go to 20 or more for encryption keys and your password manager.</p></details>
     <details><summary>What does “Skip look-alikes” do?</summary><p>It leaves out characters that are easy to confuse when read aloud or typed from paper: capital O and zero, lowercase l, capital I and one, and a few symbols. Useful for Wi-Fi passwords you share with guests.</p></details>
-    <details><summary>Why does the site show ads?</summary><p>Ads pay for the domain and hosting so the tool can stay free. We never pass anything you generate to the ad network.</p></details>
+    <details><summary>Are there ads or tracking?</summary><p>No. DarkPass has zero ads, zero cookies, and zero analytics or third-party scripts.</p></details>
   </section>
 </main>
 
@@ -147,7 +142,6 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="/config.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

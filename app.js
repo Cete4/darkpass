@@ -1,45 +1,6 @@
 (() => {
   "use strict";
-  const cfg = window.DARKPASS || {};
   const $ = (id) => document.getElementById(id);
-
-  // ---------- analytics (never receives a password) ----------
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  if (cfg.gaId) {
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.gaId);
-    document.head.appendChild(s);
-    gtag("js", new Date());
-    gtag("config", cfg.gaId);
-  }
-  const track = (name, params) => { if (cfg.gaId) gtag("event", name, params || {}); };
-
-  // ---------- ads ----------
-  if (cfg.adClient) {
-    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-      const s = document.createElement("script");
-      s.async = true;
-      s.crossOrigin = "anonymous";
-      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(cfg.adClient);
-      document.head.appendChild(s);
-    }
-    document.querySelectorAll(".ad[data-ad]").forEach((el) => {
-      const slot = (cfg.adSlots || {})[el.dataset.ad];
-      if (!slot) return;
-      const ins = document.createElement("ins");
-      ins.className = "adsbygoogle";
-      ins.style.display = "block";
-      ins.dataset.adClient = cfg.adClient;
-      ins.dataset.adSlot = slot;
-      ins.dataset.adFormat = "auto";
-      ins.dataset.fullWidthResponsive = "true";
-      el.appendChild(ins);
-      el.classList.add("on");
-      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* blocked */ }
-    });
-  }
 
   // ---------- randomness ----------
   /** Uniform integer in [0, n) by rejection sampling, so no value is favoured. */
@@ -138,7 +99,7 @@
     $("strength").className = "strength " + cls;
   }
 
-  async function generate(reason) {
+  async function generate() {
     const len = state.len[state.mode];
     let r;
     if (state.mode === "phrase") {
@@ -147,7 +108,6 @@
     } else if (state.mode === "pin") r = pin(len);
     else r = randomPassword(len, state);
     show(r);
-    if (reason) track("generate_password", { mode: state.mode, length: len, trigger: reason });
   }
 
   function render() {
@@ -174,7 +134,7 @@
     $("len-val").textContent = e.target.value;
     generate();
   });
-  $("len").addEventListener("change", () => { save(); track("generate_password", { mode: state.mode, length: state.len[state.mode], trigger: "length" }); });
+  $("len").addEventListener("change", () => { save(); });
 
   CHECKS.forEach((k) => $(k).addEventListener("change", (e) => {
     state[k] = e.target.checked;
@@ -203,7 +163,6 @@
     b.textContent = "Copied ✓";
     b.classList.add("done");
     setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1500);
-    track("copy_password", { mode: state.mode, length: state.len[state.mode] });
   }
   $("copy").addEventListener("click", copy);
   $("pw").addEventListener("click", copy);
@@ -225,7 +184,6 @@
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch (e) { /* ignore */ }
     setThemeLabel();
-    track("theme_change", { theme: next });
   });
 
   let toastTimer;

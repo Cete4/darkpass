@@ -7,7 +7,7 @@
     "url": "https://www.micah-bigeagle.com"
   },
   "category": "Security utility / client-side password generator",
-  "summary": "Fast, private password, passphrase, and PIN generator running entirely in the browser using crypto.getRandomValues with unbiased rejection sampling and zero server transmission.",
+  "summary": "Fast, private password, passphrase, and PIN generator running entirely in the browser using crypto.getRandomValues with unbiased rejection sampling, zero ads, zero analytics, and zero third-party scripts.",
   "capabilities": [
     "Random password generation (8-64 characters) with configurable character sets and look-alike exclusion",
     "EFF Large Wordlist (7,776 words) passphrase generation (3-10 words) with separator, capitalization, and optional digit",

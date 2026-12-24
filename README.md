@@ -12,9 +12,9 @@ A fast, private password generator. Dark by default.
 npx serve .
 ```
 
-## Settings
+## Privacy
 
-`config.js` holds the public GA4 measurement id and the AdSense publisher and ad unit ids. With them empty the site has no analytics and no ads.
+Zero ads, zero cookies, zero analytics, and zero third-party scripts. Browser `localStorage` keeps only your display settings (mode, length, character options, and theme).
 
 ## Deploy
 
